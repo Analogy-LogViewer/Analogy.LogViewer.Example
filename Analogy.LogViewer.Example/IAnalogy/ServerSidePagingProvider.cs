@@ -48,8 +48,7 @@ namespace Analogy.LogViewer.Example.IAnalogy
             });
         }
 
-        public override Task<IEnumerable<IAnalogyLogMessage>> FetchMessages(int pageNumber, int pageCount, FilterCriteria filterCriteria, CancellationToken token,
-            ILogMessageCreatedHandler messagesHandler)
+        public override Task<IEnumerable<IAnalogyLogMessage>> FetchMessages(int pageNumber, int pageCount, FilterCriteria filterCriteria, ILogMessageCreatedHandler messagesHandler, CancellationToken token)
         {
             var filters = messages.Where(m =>
                 m.Date >= (filterCriteria.StartTime ?? DateTimeOffset.MinValue)
@@ -120,7 +119,7 @@ namespace Analogy.LogViewer.Example.IAnalogy
 
             foreach (var include in filterCriteria.IncludeLevels)
             {
-                filters = filters.Where(m => m.Level ==include);
+                filters = filters.Where(m => m.Level == include);
             }
 
             foreach (var exclude in filterCriteria.ExcludeLevels)

@@ -55,7 +55,7 @@ namespace Analogy.LogViewer.Example.IAnalogy
             return base.HideExistingColumns();
         }
 
-        public override Task<IEnumerable<IAnalogyLogMessage>> Process(string fileName, CancellationToken token, ILogMessageCreatedHandler messagesHandler)
+        public override Task<IEnumerable<IAnalogyLogMessage>> Process(string fileName, ILogMessageCreatedHandler messagesHandler, CancellationToken token)
         {
             return Task.FromResult(new List<IAnalogyLogMessage>(0).AsEnumerable());
         }
